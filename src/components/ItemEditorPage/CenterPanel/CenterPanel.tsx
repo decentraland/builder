@@ -1,6 +1,6 @@
 import * as React from 'react'
 import type { Wearable } from 'decentraland-ecs'
-import { BodyShape, PreviewEmote, PreviewUnityMode, WearableCategory } from '@dcl/schemas'
+import { BodyShape, IPreviewController, PreviewEmote, PreviewUnityMode, WearableCategory } from '@dcl/schemas'
 import {
   Dropdown,
   DropdownProps,
@@ -23,6 +23,7 @@ import { isDevelopment } from 'lib/environment'
 import { extractThirdPartyTokenId, extractTokenId, isThirdParty } from 'lib/urn'
 import { loadAndValidateModel, EngineType } from 'lib/getModelData'
 import { ValidationSeverity } from 'lib/glbValidation/types'
+import { withSafeEmoteHasSound } from 'lib/previewController'
 // Validation uses content storage URLs instead of blob URLs
 import { isTPCollection } from 'modules/collection/utils'
 import { EmoteData, ItemType, Item } from 'modules/item/types'
@@ -49,6 +50,10 @@ export default class CenterPanel extends React.PureComponent<Props, State> {
   }
 
   analytics = getAnalytics()
+
+  // The controller handed to decentraland-ui's EmoteControls, kept per source controller so its identity
+  // only changes when the preview controller does.
+  emoteControlsController: { source: IPreviewController; safe: IPreviewController } | null = null
 
   componentDidMount() {
     const {
@@ -295,6 +300,13 @@ export default class CenterPanel extends React.PureComponent<Props, State> {
     }
   }
 
+  getEmoteControlsController = (controller: IPreviewController): IPreviewController => {
+    if (this.emoteControlsController?.source !== controller) {
+      this.emoteControlsController = { source: controller, safe: withSafeEmoteHasSound(controller) }
+    }
+    return this.emoteControlsController.safe
+  }
+
   handleSocialEmoteSelect = (animation: SocialEmoteAnimation) => {
     this.setState({ socialEmote: animation })
   }
@@ -514,7 +526,7 @@ export default class CenterPanel extends React.PureComponent<Props, State> {
               <EmoteControls
                 className="emote-controls"
                 wearablePreviewId="wearable-editor"
-                wearablePreviewController={wearableController}
+                wearablePreviewController={this.getEmoteControlsController(wearableController)}
               />
             </div>
           ) : null}
