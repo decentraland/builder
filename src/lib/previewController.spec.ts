@@ -52,8 +52,10 @@ describe('when wrapping a preview controller with withSafeEmoteHasSound', () => 
     })
 
     it('should not modify the original controller', () => {
-      expect(Object.prototype.hasOwnProperty.call(controller.emote, 'hasSound')).toBe(true)
-      expect(controller.emote.hasSound).not.toBe(safeController.emote.hasSound)
+      const originalHasSound = controller.emote.hasSound
+      withSafeEmoteHasSound(controller)
+      expect(controller.emote.hasSound).toBe(originalHasSound)
+      expect(safeController.emote.hasSound).not.toBe(originalHasSound)
     })
   })
 })
