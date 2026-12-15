@@ -58,7 +58,9 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       commonjsOptions: {
-        transformMixedEsModules: true
+        transformMixedEsModules: true,
+        // Vite 6 defaults to true, which breaks ajv at load time in the production bundle.
+        strictRequires: 'auto'
       },
       sourcemap: false
     },
