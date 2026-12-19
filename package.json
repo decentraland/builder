@@ -11,7 +11,7 @@
     "@dcl/crypto": "^3.4.5",
     "@dcl/hashing": "^3.0.4",
     "@dcl/schemas": "^26.2.0",
-    "@dcl/sdk": "7.5.5",
+    "@dcl/sdk": "7.36.0",
     "@dcl/single-sign-on-client": "^0.1.0",
     "@dcl/ui-env": "^2.0.0",
     "@sentry/react": "^9.47.1",
@@ -119,7 +119,7 @@
     "rollup-plugin-polyfill-node": "^0.13.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2",
-    "vite": "^6.4.6",
+    "vite": "^8.4.4",
     "vite-bundle-visualizer": "^1.0.0",
     "vite-plugin-node-polyfills": "^0.23.0"
   },
