@@ -119,9 +119,9 @@
     "rollup-plugin-polyfill-node": "^0.13.0",
     "ts-node": "^10.9.2",
     "typescript": "^5.7.2",
-    "vite": "^5.4.0",
+    "vite": "^6.4.6",
     "vite-bundle-visualizer": "^1.0.0",
-    "vite-plugin-node-polyfills": "^0.19.0"
+    "vite-plugin-node-polyfills": "^0.23.0"
   },
   "scripts": {
     "postinstall": "node ./scripts/postinstall.cjs",
