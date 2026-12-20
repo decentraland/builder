@@ -59,7 +59,7 @@ async function clickSave() {
   await act(() => Promise.resolve(fireEvent.click(screen.getByRole('button', { name: t('global.save') }))))
 }
 
-describe('when the preview loads', () => {
+describe('when editing an emote thumbnail', () => {
   let onSave: jest.Mock
 
   beforeEach(() => {
@@ -97,12 +97,12 @@ describe('when the preview loads', () => {
     beforeEach(async () => {
       getLength = jest.fn().mockRejectedValue(new Error('Request timeout for getLength'))
       getScreenshot = jest.fn().mockResolvedValue('data:image/png;base64,thumbnail')
-      createControllerMock.mockReturnValue(createController({ getLength, getScreenshot }))
+      createControllerMock.mockReturnValueOnce(createController({ getLength })).mockReturnValueOnce(createController({ getScreenshot }))
       renderEditThumbnailStep({ onSave })
       await updateAndLoadPreview()
     })
 
-    it('should handle the rejection', () => {
+    it('should warn instead of leaving the rejection unhandled', () => {
       expect(getLength).toHaveBeenCalled()
       expect(console.warn).toHaveBeenCalled()
     })
@@ -112,10 +112,55 @@ describe('when the preview loads', () => {
         await clickSave()
       })
 
-      it('should still save the screenshot taken from the current preview', () => {
+      it('should save the screenshot taken with a controller bound to the current preview', () => {
+        expect(createControllerMock).toHaveBeenCalledTimes(2)
+        expect(createControllerMock).toHaveBeenLastCalledWith('preview')
         expect(getScreenshot).toHaveBeenCalledWith(1024, 1024)
         expect(onSave).toHaveBeenCalledWith('data:image/png;base64,thumbnail')
       })
+    })
+  })
+
+  describe('and the preview does not answer pause when the user saves', () => {
+    let getScreenshot: jest.Mock
+
+    beforeEach(async () => {
+      getScreenshot = jest.fn().mockResolvedValue('data:image/png;base64,thumbnail')
+      createControllerMock.mockReturnValue(
+        createController({ pause: jest.fn().mockRejectedValue(new Error('Request timeout for pause')), getScreenshot })
+      )
+      renderEditThumbnailStep({ onSave })
+      await updateAndLoadPreview()
+      await clickSave()
+    })
+
+    it('should still save the screenshot', () => {
+      expect(getScreenshot).toHaveBeenCalledWith(1024, 1024)
+      expect(onSave).toHaveBeenCalledWith('data:image/png;base64,thumbnail')
+    })
+  })
+
+  describe('and the user clicks save again while a save is running', () => {
+    let getScreenshot: jest.Mock
+    let resolveScreenshot: (screenshot: string) => void
+
+    beforeEach(async () => {
+      getScreenshot = jest.fn().mockReturnValue(
+        new Promise<string>(resolve => {
+          resolveScreenshot = resolve
+        })
+      )
+      createControllerMock.mockReturnValue(createController({ getScreenshot }))
+      renderEditThumbnailStep({ onSave })
+      await updateAndLoadPreview()
+      await clickSave()
+      await clickSave()
+      await act(() => Promise.resolve(resolveScreenshot('data:image/png;base64,thumbnail')))
+    })
+
+    it('should take and save the screenshot only once', () => {
+      expect(getScreenshot).toHaveBeenCalledTimes(1)
+      expect(onSave).toHaveBeenCalledTimes(1)
     })
   })
 

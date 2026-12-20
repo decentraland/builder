@@ -17,7 +17,8 @@ export default class EditThumbnailStep extends React.PureComponent<Props, State>
     previewController: this.props.wearablePreviewController,
     hasBeenUpdated: false,
     socialEmote: undefined,
-    error: undefined
+    error: undefined,
+    isSaving: false
   }
 
   handleFileLoad = async () => {
@@ -40,23 +41,33 @@ export default class EditThumbnailStep extends React.PureComponent<Props, State>
 
   handleSave = async () => {
     const { onSave } = this.props
-    this.setState({ error: undefined })
+    // A save can wait up to the controller's request timeout: ignore clicks while one is running, as a
+    // second createController call would drop the first click's pending requests.
+    if (this.state.isSaving) {
+      return
+    }
+    this.setState({ error: undefined, isSaving: true })
+    let screenshot: string
     try {
-      // If the preview never answered getLength, no controller was stored: use one bound to the current preview.
+      // No controller is stored when the preview never answered getLength: use one bound to the current preview.
       const previewController = this.state.previewController ?? WearablePreview.createController('preview')
-      await previewController.emote.pause()
-      const screenshot = await previewController.scene.getScreenshot(1024, 1024)
-      onSave(screenshot)
+      // Pausing only freezes the frame: a preview that doesn't answer it can still take the screenshot.
+      await previewController.emote.pause().catch(error => console.warn('Could not pause the thumbnail preview:', error))
+      screenshot = await previewController.scene.getScreenshot(1024, 1024)
     } catch (error) {
       // The preview can fail to answer (e.g. its getScreenshot request times out). Show it instead of
       // leaving an unhandled rejection and a Save button that silently does nothing.
       this.setState({
+        isSaving: false,
         error: new CustomErrorWithTitle(
           t('create_single_item_modal.error.unexpected_error.title'),
           isErrorWithMessage(error) ? error.message : 'Unknown error'
         )
       })
+      return
     }
+    this.setState({ isSaving: false })
+    onSave(screenshot)
   }
 
   handleSocialEmoteSelect = (animation: SocialEmoteAnimation) => {
@@ -65,7 +76,7 @@ export default class EditThumbnailStep extends React.PureComponent<Props, State>
 
   render() {
     const { onClose, onBack, title, isLoading, base64s } = this.props
-    const { blob, hasBeenUpdated, socialEmote, error } = this.state
+    const { blob, hasBeenUpdated, socialEmote, error, isSaving } = this.state
 
     let emoteData: EmoteDataADR74 | undefined = undefined
     if (base64s && base64s.length > 0) {
@@ -125,7 +136,7 @@ export default class EditThumbnailStep extends React.PureComponent<Props, State>
                 onSelectAnimation={this.handleSocialEmoteSelect}
               />
             ) : null}
-            <Button disabled={!hasBeenUpdated || isLoading} primary loading={isLoading} onClick={this.handleSave}>
+            <Button disabled={!hasBeenUpdated || isLoading || isSaving} primary loading={isLoading || isSaving} onClick={this.handleSave}>
               {t('global.save')}
             </Button>
           </Row>

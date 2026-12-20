@@ -24,6 +24,7 @@ export type State = {
   blob?: EmoteWithBlobs
   socialEmote?: SocialEmoteAnimation
   error?: CustomErrorWithTitle
+  isSaving?: boolean
 }
 
 export type CreateSingleItemModalMetadata = {
