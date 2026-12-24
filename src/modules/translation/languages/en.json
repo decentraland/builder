@@ -2206,7 +2206,7 @@
     },
     "feature2": {
       "title": "Nothing to migrate",
-      "description": "Your collections and items are already there, drafts included."
+      "description": "Your collections are already there, drafts included."
     },
     "cta": "Go to the new site",
     "skip": "Skip",
