@@ -189,7 +189,7 @@
   background: #ff2d55 !important;
 }
 
-.ctaButton i.icon {
+.ctaButton > i {
   font-size: 16px !important;
   height: auto !important;
   margin: 0 !important;
