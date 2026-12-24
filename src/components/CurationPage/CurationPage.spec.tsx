@@ -18,6 +18,7 @@ describe('CurationPage', () => {
       isCommitteeMember: false,
       committeeMembers: [],
       isConnecting: false,
+      isLoggedIn: true,
       isLoadingCollectionsData: false,
       isLoadingCommittee: false,
       isCampaignEnabled: false,
@@ -37,11 +38,33 @@ describe('CurationPage', () => {
     })
   })
 
+  describe('when a committee member is not signed in yet', () => {
+    let rerender: ReturnType<typeof renderWithProviders>['rerender']
+
+    beforeEach(() => {
+      rerender = renderWithProviders(<CurationPage {...props} isCommitteeMember isLoggedIn={false} />).rerender
+    })
+
+    it('should not open the creators website modal', () => {
+      expect(props.onOpenModal).not.toHaveBeenCalled()
+    })
+
+    describe('and the sign in finishes', () => {
+      beforeEach(() => {
+        rerender(<CurationPage {...props} isCommitteeMember />)
+      })
+
+      it('should open the creators website modal', () => {
+        expect(props.onOpenModal).toHaveBeenCalledWith('CreatorsWebsiteModal', { screen: 'curation' })
+      })
+    })
+  })
+
   describe('when the committee is still loading', () => {
     let rerender: ReturnType<typeof renderWithProviders>['rerender']
 
     beforeEach(() => {
-      rerender = renderWithProviders(<CurationPage {...props} isLoadingCommittee />).rerender
+      rerender = renderWithProviders(<CurationPage {...props} isCommitteeMember isLoadingCommittee />).rerender
     })
 
     it('should not open the creators website modal', () => {

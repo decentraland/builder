@@ -4,6 +4,7 @@ import { getMainTag, getContentfulNormalizedLocale, getCampaignName } from 'dece
 import { getData as getWallet, isConnecting } from 'decentraland-dapps/dist/modules/wallet/selectors'
 import { openModal } from 'decentraland-dapps/dist/modules/modal/actions'
 import { RootState } from 'modules/common/types'
+import { isLoggedIn } from 'modules/identity/selectors'
 import { getIsCampaignEnabled } from 'modules/features/selectors'
 import { getPaginatedCollections, getLoading as getLoadingCollection, getPaginationData } from 'modules/collection/selectors'
 import { getCurationsByCollectionId, getLoading as getLoadingCuration } from 'modules/curations/collectionCuration/selectors'
@@ -27,6 +28,7 @@ const mapState = (state: RootState): MapStateProps => {
     isCommitteeMember: isWalletCommitteeMember(state),
     committeeMembers: getCommitteeMembers(state),
     isConnecting: isConnecting(state),
+    isLoggedIn: isLoggedIn(state),
     isLoadingCommittee: isLoadingType(getLoadingCommittee(state), FETCH_COMMITTEE_MEMBERS_REQUEST),
     isLoadingCollectionsData:
       isLoadingType(getLoadingCollection(state), FETCH_COLLECTIONS_REQUEST) ||

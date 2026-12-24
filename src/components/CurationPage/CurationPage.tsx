@@ -53,19 +53,27 @@ export default class CurationPage extends React.PureComponent<Props, State> {
 
   // the mount if needed if the user comes from another page and they are already connected
   componentDidMount() {
-    const { onFetchCollections, onOpenModal, wallet, isLoadingCommittee, isCommitteeMember } = this.props
+    const { onFetchCollections, wallet, isLoadingCommittee, isCommitteeMember } = this.props
     if (wallet && !isLoadingCommittee && isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
-      openCreatorsWebsiteModalOnce('curation', onOpenModal)
     }
+    this.inviteToCreatorsWebsite()
   }
 
   componentDidUpdate(prevProps: Props) {
-    const { onFetchCollections, onOpenModal, wallet, isLoadingCommittee, isCommitteeMember } = this.props
+    const { onFetchCollections, wallet, isLoadingCommittee, isCommitteeMember } = this.props
     // fetch collections once the committee value is resolved is connected
     if (wallet && !isLoadingCommittee && isCommitteeMember && prevProps.isCommitteeMember !== isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
-      openCreatorsWebsiteModalOnce('curation', onOpenModal)
+    }
+    this.inviteToCreatorsWebsite(prevProps)
+  }
+
+  isCurator = ({ isLoggedIn, isLoadingCommittee, isCommitteeMember }: Props) => isLoggedIn && !isLoadingCommittee && isCommitteeMember
+
+  inviteToCreatorsWebsite = (prevProps?: Props) => {
+    if (this.isCurator(this.props) && !(prevProps && this.isCurator(prevProps))) {
+      openCreatorsWebsiteModalOnce('curation', this.props.onOpenModal)
     }
   }
 

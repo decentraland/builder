@@ -52,6 +52,7 @@ export default function CollectionsPage(props: Props) {
     collectionsPaginationData,
     itemsPaginationData,
     hasUserOrphanItems,
+    isLoggedIn,
     isLoadingItems,
     isLoadingCollections,
     isLoadingOrphanItem,
@@ -75,10 +76,10 @@ export default function CollectionsPage(props: Props) {
   const timeout = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
-    if (address) {
+    if (isLoggedIn) {
       openCreatorsWebsiteModalOnce('collections', onOpenModal)
     }
-  }, [address, onOpenModal])
+  }, [isLoggedIn, onOpenModal])
 
   // Fetch user orphan items
   useEffect(() => {

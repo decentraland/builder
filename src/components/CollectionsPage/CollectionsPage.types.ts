@@ -24,6 +24,7 @@ export type Props = {
   itemsPaginationData?: ItemPaginationData | null
   view: CollectionPageView
   isThirdPartyManager: boolean
+  isLoggedIn: boolean
   isLoadingCollections: boolean
   isLoadingItems: boolean
   isLoadingOrphanItem: boolean
@@ -45,6 +46,7 @@ export type MapStateProps = Pick<
   | 'itemsPaginationData'
   | 'view'
   | 'isThirdPartyManager'
+  | 'isLoggedIn'
   | 'isLoadingCollections'
   | 'isLoadingItems'
   | 'isLoadingOrphanItem'

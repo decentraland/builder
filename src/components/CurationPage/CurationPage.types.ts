@@ -32,6 +32,7 @@ export type Props = {
   isCommitteeMember: boolean
   committeeMembers: string[]
   isConnecting: boolean
+  isLoggedIn: boolean
   isLoadingCollectionsData: boolean
   isLoadingCommittee: boolean
   isCampaignEnabled: boolean
@@ -61,6 +62,7 @@ export type MapStateProps = Pick<
   | 'isCommitteeMember'
   | 'committeeMembers'
   | 'isConnecting'
+  | 'isLoggedIn'
   | 'isLoadingCollectionsData'
   | 'isLoadingCommittee'
   | 'isCampaignEnabled'

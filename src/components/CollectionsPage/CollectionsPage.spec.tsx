@@ -17,6 +17,7 @@ describe('CollectionsPage', () => {
       isLinkedWearablesPaymentsEnabled: false,
       view: CollectionPageView.GRID,
       isThirdPartyManager: false,
+      isLoggedIn: false,
       isLoadingCollections: false,
       isLoadingItems: false,
       isLoadingOrphanItem: false,
@@ -30,11 +31,11 @@ describe('CollectionsPage', () => {
     }
   })
 
-  describe('when the user is not signed in', () => {
+  describe('when the wallet is known but the user is not signed in', () => {
     let rerender: ReturnType<typeof renderWithProviders>['rerender']
 
     beforeEach(() => {
-      rerender = renderWithProviders(<CollectionsPage {...props} address={undefined} />).rerender
+      rerender = renderWithProviders(<CollectionsPage {...props} address="0x1" />).rerender
     })
 
     it('should not open the creators website modal', () => {
@@ -43,7 +44,7 @@ describe('CollectionsPage', () => {
 
     describe('and the sign in finishes', () => {
       beforeEach(() => {
-        rerender(<CollectionsPage {...props} address="0x1" />)
+        rerender(<CollectionsPage {...props} address="0x1" isLoggedIn />)
       })
 
       it('should open the creators website modal', () => {
@@ -54,8 +55,8 @@ describe('CollectionsPage', () => {
 
   describe('when a signed in user enters the page again in the same tab', () => {
     beforeEach(() => {
-      renderWithProviders(<CollectionsPage {...props} address="0x1" />).unmount()
-      renderWithProviders(<CollectionsPage {...props} address="0x1" />)
+      renderWithProviders(<CollectionsPage {...props} address="0x1" isLoggedIn />).unmount()
+      renderWithProviders(<CollectionsPage {...props} address="0x1" isLoggedIn />)
     })
 
     it('should open the creators website modal only once', () => {
