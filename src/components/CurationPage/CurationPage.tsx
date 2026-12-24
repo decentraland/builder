@@ -21,6 +21,7 @@ import { FetchCollectionsParams } from 'lib/api/builder'
 import Profile from 'components/Profile'
 import NotFound from 'components/NotFound'
 import LoggedInDetailPage from 'components/LoggedInDetailPage'
+import { openCreatorsWebsiteModalOnce } from 'components/Modals/CreatorsWebsiteModal/utils'
 import { NavigationTab } from 'components/Navigation/Navigation.types'
 import CollectionRow from './CollectionRow'
 import {
@@ -52,17 +53,19 @@ export default class CurationPage extends React.PureComponent<Props, State> {
 
   // the mount if needed if the user comes from another page and they are already connected
   componentDidMount() {
-    const { onFetchCollections, wallet, isLoadingCommittee, isCommitteeMember } = this.props
+    const { onFetchCollections, onOpenModal, wallet, isLoadingCommittee, isCommitteeMember } = this.props
     if (wallet && !isLoadingCommittee && isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
+      openCreatorsWebsiteModalOnce('curation', onOpenModal)
     }
   }
 
   componentDidUpdate(prevProps: Props) {
-    const { onFetchCollections, wallet, isLoadingCommittee, isCommitteeMember } = this.props
+    const { onFetchCollections, onOpenModal, wallet, isLoadingCommittee, isCommitteeMember } = this.props
     // fetch collections once the committee value is resolved is connected
     if (wallet && !isLoadingCommittee && isCommitteeMember && prevProps.isCommitteeMember !== isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
+      openCreatorsWebsiteModalOnce('curation', onOpenModal)
     }
   }
 

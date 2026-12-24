@@ -2194,6 +2194,24 @@
     "text": "我们搬家了！探索全新的创作者网站，{br}享受更好的创作体验。",
     "cta": "立即探索"
   },
+  "creators_website_modal": {
+    "badge": "全新创作者网站",
+    "title": "您的集合有了新家",
+    "subtitle": "Blender 实时预览 · 自动审核 · 积分销售",
+    "description": "我们已将可穿戴物品和表情迁移到全新的<link>创作者网站</link>。您可以从上次停下的地方继续。",
+    "why_switch": "为什么要切换到新网站？",
+    "feature1": {
+      "title": "尽早发现问题",
+      "description": "物品编辑器会自动检查您的模型，并显示需要修复的内容。"
+    },
+    "feature2": {
+      "title": "无需迁移",
+      "description": "您的集合和物品都已在新网站上，包括草稿。"
+    },
+    "cta": "前往新网站",
+    "skip": "跳过",
+    "footer_note": "目前您仍可继续使用此 Builder。"
+  },
   "item_status": {
     "unpublished": "准备发布",
     "under_review": "审查中",

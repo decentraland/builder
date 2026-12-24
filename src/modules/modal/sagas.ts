@@ -7,6 +7,7 @@ import { RESET_ITEM_SUCCESS, SET_PRICE_AND_BENEFICIARY_SUCCESS } from 'modules/i
 import { PUSH_COLLECTION_CURATION_SUCCESS } from 'modules/curations/collectionCuration/actions'
 import { EXPORT_PROJECT_SUCCESS } from 'modules/project/actions'
 import { SET_COLLECTION_MINTERS_SUCCESS } from 'modules/collection/actions'
+import { CreatorsWebsiteModalMetadata } from 'components/Modals/CreatorsWebsiteModal/CreatorsWebsiteModal.types'
 import { locations } from 'routing/locations'
 
 export function* modalSaga() {
@@ -29,10 +30,21 @@ function* handleLocationChange(action: LocationChangeAction) {
 
   yield delay(100)
   const openModalsAfter: ModalState = yield select(getOpenModals)
-  const isNavigatingToScenes = action.payload.location.pathname.startsWith(locations.scenes().split('?')[0])
+  const { pathname } = action.payload.location
+  const isNavigatingToScenes = pathname.startsWith(locations.scenes().split('?')[0])
+
+  // These modals are opened by the page being navigated to, so they can already be open at this point.
+  const belongsToNewPage = (modalName: string) => {
+    if (modalName === 'CreatorHubUpgradeModal') return isNavigatingToScenes
+    if (modalName === 'CreatorsWebsiteModal') {
+      const { screen } = openModalsAfter[modalName].metadata as CreatorsWebsiteModalMetadata
+      return pathname === locations[screen]()
+    }
+    return false
+  }
 
   for (const modalName of modalsToClose) {
-    if (openModalsAfter[modalName] && !(isNavigatingToScenes && modalName === 'CreatorHubUpgradeModal')) {
+    if (openModalsAfter[modalName] && !belongsToNewPage(modalName)) {
       yield put(closeModal(modalName))
     }
   }

@@ -2194,6 +2194,24 @@
     "text": "We've moved to a new home! Explore the new Creators Website {br}and enjoy an improved creation experience.",
     "cta": "Explore now"
   },
+  "creators_website_modal": {
+    "badge": "New Creators Website",
+    "title": "Your collections have a new home",
+    "subtitle": "Blender live preview · Automatic reviews · Sales in credits",
+    "description": "We've moved wearables and emotes to the new <link>Creators Website</link>. Pick up right where you left off.",
+    "why_switch": "Why switch to the new site?",
+    "feature1": {
+      "title": "Catch issues early",
+      "description": "The item editor checks your models automatically and shows what to fix."
+    },
+    "feature2": {
+      "title": "Nothing to migrate",
+      "description": "Your collections and items are already there, drafts included."
+    },
+    "cta": "Go to the new site",
+    "skip": "Skip",
+    "footer_note": "You can keep using this Builder for now."
+  },
   "item_status": {
     "unpublished": "Ready to publish",
     "under_review": "Under Review",

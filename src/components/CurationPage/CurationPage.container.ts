@@ -2,6 +2,7 @@ import { connect } from 'react-redux'
 import { isLoadingType } from 'decentraland-dapps/dist/modules/loading/selectors'
 import { getMainTag, getContentfulNormalizedLocale, getCampaignName } from 'decentraland-dapps/dist/modules/campaign'
 import { getData as getWallet, isConnecting } from 'decentraland-dapps/dist/modules/wallet/selectors'
+import { openModal } from 'decentraland-dapps/dist/modules/modal/actions'
 import { RootState } from 'modules/common/types'
 import { getIsCampaignEnabled } from 'modules/features/selectors'
 import { getPaginatedCollections, getLoading as getLoadingCollection, getPaginationData } from 'modules/collection/selectors'
@@ -37,7 +38,8 @@ const mapState = (state: RootState): MapStateProps => {
 }
 
 const mapDispatch = (dispatch: MapDispatch): MapDispatchProps => ({
-  onFetchCollections: params => dispatch(fetchCollectionsRequest(undefined, params))
+  onFetchCollections: params => dispatch(fetchCollectionsRequest(undefined, params)),
+  onOpenModal: (name, metadata) => dispatch(openModal(name, metadata))
 })
 
 export default connect(mapState, mapDispatch)(CurationPage)
