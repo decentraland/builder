@@ -2,6 +2,7 @@ import { connect } from 'react-redux'
 import { isLoadingType } from 'decentraland-dapps/dist/modules/loading/selectors'
 import { getAddress } from 'decentraland-dapps/dist/modules/wallet/selectors'
 import { RootState } from 'modules/common/types'
+import { isLoggedIn } from 'modules/identity/selectors'
 import { openModal } from 'decentraland-dapps/dist/modules/modal/actions'
 import {
   getPaginationData as getItemsPaginationData,
@@ -34,6 +35,7 @@ const mapState = (state: RootState): MapStateProps => {
     itemsPaginationData,
     view: getCollectionPageView(state),
     isThirdPartyManager: isThirdPartyManager(state),
+    isLoggedIn: isLoggedIn(state),
     isLoadingCollections: isLoadingType(getLoadingCollections(state), FETCH_COLLECTIONS_REQUEST),
     isLoadingItems: isLoadingType(getLoadingItems(state), FETCH_ITEMS_REQUEST),
     isLoadingOrphanItem: isLoadingType(getLoadingItems(state), FETCH_ORPHAN_ITEM_REQUEST),

@@ -24,6 +24,7 @@ import { NavigationTab } from 'components/Navigation/Navigation.types'
 import CreatorsWebsiteBanner from 'components/CreatorsWebsiteBanner'
 import CancelledItemOrdersBanner from 'components/CancelledItemOrdersBanner'
 import LoggedInDetailPage from 'components/LoggedInDetailPage'
+import { openCreatorsWebsiteModalOnce } from 'components/Modals/CreatorsWebsiteModal/utils'
 import Icon from 'components/Icon'
 import Chip from 'components/Chip'
 import { locations } from 'routing/locations'
@@ -51,6 +52,7 @@ export default function CollectionsPage(props: Props) {
     collectionsPaginationData,
     itemsPaginationData,
     hasUserOrphanItems,
+    isLoggedIn,
     isLoadingItems,
     isLoadingCollections,
     isLoadingOrphanItem,
@@ -72,6 +74,12 @@ export default function CollectionsPage(props: Props) {
   const isViewingCollections = currentTab === TABS.STANDARD_COLLECTIONS || currentTab === TABS.THIRD_PARTY_COLLECTIONS
   const [search, setSearch] = useState<string>(filters.search ?? '')
   const timeout = useRef<NodeJS.Timeout | null>(null)
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      openCreatorsWebsiteModalOnce('collections', onOpenModal)
+    }
+  }, [isLoggedIn, onOpenModal])
 
   // Fetch user orphan items
   useEffect(() => {

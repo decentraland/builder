@@ -21,6 +21,7 @@ import { FetchCollectionsParams } from 'lib/api/builder'
 import Profile from 'components/Profile'
 import NotFound from 'components/NotFound'
 import LoggedInDetailPage from 'components/LoggedInDetailPage'
+import { openCreatorsWebsiteModalOnce } from 'components/Modals/CreatorsWebsiteModal/utils'
 import { NavigationTab } from 'components/Navigation/Navigation.types'
 import CollectionRow from './CollectionRow'
 import {
@@ -56,6 +57,7 @@ export default class CurationPage extends React.PureComponent<Props, State> {
     if (wallet && !isLoadingCommittee && isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
     }
+    this.inviteToCreatorsWebsite()
   }
 
   componentDidUpdate(prevProps: Props) {
@@ -63,6 +65,15 @@ export default class CurationPage extends React.PureComponent<Props, State> {
     // fetch collections once the committee value is resolved is connected
     if (wallet && !isLoadingCommittee && isCommitteeMember && prevProps.isCommitteeMember !== isCommitteeMember) {
       onFetchCollections({ page: 1, limit: PAGE_SIZE, isPublished: true, sort: CurationSortOptions.MOST_RELEVANT })
+    }
+    this.inviteToCreatorsWebsite(prevProps)
+  }
+
+  isCurator = ({ isLoggedIn, isLoadingCommittee, isCommitteeMember }: Props) => isLoggedIn && !isLoadingCommittee && isCommitteeMember
+
+  inviteToCreatorsWebsite = (prevProps?: Props) => {
+    if (this.isCurator(this.props) && !(prevProps && this.isCurator(prevProps))) {
+      openCreatorsWebsiteModalOnce('curation', this.props.onOpenModal)
     }
   }
 

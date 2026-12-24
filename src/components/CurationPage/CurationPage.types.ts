@@ -1,4 +1,5 @@
 import { Dispatch } from 'redux'
+import { openModal, OpenModalAction } from 'decentraland-dapps/dist/modules/modal/actions'
 import { Wallet } from 'decentraland-dapps/dist/modules/wallet/types'
 import { FetchCollectionsParams } from 'lib/api/builder'
 import { FetchCollectionsRequestAction } from 'modules/collection/actions'
@@ -31,12 +32,14 @@ export type Props = {
   isCommitteeMember: boolean
   committeeMembers: string[]
   isConnecting: boolean
+  isLoggedIn: boolean
   isLoadingCollectionsData: boolean
   isLoadingCommittee: boolean
   isCampaignEnabled: boolean
   campaignTag?: string
   campaignName?: string
   onNavigate: (path: string) => void
+  onOpenModal: typeof openModal
   onFetchCollections: (params?: FetchCollectionsParams) => ReturnType<Dispatch<FetchCollectionsRequestAction>>
 }
 
@@ -59,6 +62,7 @@ export type MapStateProps = Pick<
   | 'isCommitteeMember'
   | 'committeeMembers'
   | 'isConnecting'
+  | 'isLoggedIn'
   | 'isLoadingCollectionsData'
   | 'isLoadingCommittee'
   | 'isCampaignEnabled'
@@ -66,5 +70,5 @@ export type MapStateProps = Pick<
   | 'campaignName'
 >
 
-export type MapDispatchProps = Pick<Props, 'onFetchCollections'>
-export type MapDispatch = Dispatch<FetchCollectionsRequestAction>
+export type MapDispatchProps = Pick<Props, 'onFetchCollections' | 'onOpenModal'>
+export type MapDispatch = Dispatch<FetchCollectionsRequestAction | OpenModalAction>

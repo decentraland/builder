@@ -1,0 +1,9 @@
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cwCollectionsGrad" x1="15" y1="3" x2="15" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF2D55"/>
+      <stop offset="1" stop-color="#C640CD"/>
+    </linearGradient>
+  </defs>
+  <path d="M4.5 12.5h21v12h-21zM7.5 8h15M10.5 3.5h9M11.5 18.5l2.5 2.5 4.5-4.5" stroke="url(#cwCollectionsGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

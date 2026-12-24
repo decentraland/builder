@@ -25,6 +25,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 20px;
   padding: 65px 61px 28px;
 }
 
@@ -162,7 +163,7 @@
 }
 
 .skipButton,
-.downloadButton {
+.ctaButton {
   flex: 1 !important;
   height: 40px !important;
   min-height: 40px !important;
@@ -184,11 +185,11 @@
   background: rgba(255, 255, 255, 0.1) !important;
 }
 
-.downloadButton {
+.ctaButton {
   background: #ff2d55 !important;
 }
 
-.downloadButton i.icon {
+.ctaButton > i {
   font-size: 16px !important;
   height: auto !important;
   margin: 0 !important;
@@ -201,4 +202,10 @@
   line-height: 15px;
   color: #a09ba8;
   margin: 0;
+}
+
+@media (max-width: 1280px) {
+  .coverImage {
+    width: 400px;
+  }
 }

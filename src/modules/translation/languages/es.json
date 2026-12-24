@@ -2200,6 +2200,24 @@
     "text": "¡Nos mudamos! Explora el nuevo sitio de Creadores {br}y disfruta de una experiencia de creación mejorada.",
     "cta": "Explorar ahora"
   },
+  "creators_website_modal": {
+    "badge": "Nuevo sitio de Creadores",
+    "title": "Tus colecciones tienen un nuevo hogar",
+    "subtitle": "Vista previa en vivo desde Blender · Revisiones automáticas · Ventas en créditos",
+    "description": "Trasladamos los wearables y emotes al nuevo <link>sitio de Creadores</link>. Continúa justo donde lo dejaste.",
+    "why_switch": "¿Por qué cambiar al nuevo sitio?",
+    "feature1": {
+      "title": "Detecta problemas a tiempo",
+      "description": "El editor de items revisa tus modelos automáticamente y te muestra qué corregir."
+    },
+    "feature2": {
+      "title": "Nada que migrar",
+      "description": "Tus colecciones ya están ahí, incluidos los borradores."
+    },
+    "cta": "Ir al nuevo sitio",
+    "skip": "Omitir",
+    "footer_note": "Por ahora puedes seguir usando este Builder."
+  },
   "item_status": {
     "unpublished": "Listos para publicar",
     "under_review": "Bajo revisión",
